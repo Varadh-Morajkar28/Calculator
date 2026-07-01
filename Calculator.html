@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="calculator style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="calculator style.css">
+    <title>Document</title>
+    <script>
+        
+        function Plus(){
+            let plus1=parseInt(document.Calculator.Plus1.value)
+        let plus2=parseInt(document.Calculator.Plus2.value)
+            let plus;
+            plus=plus1+plus2
+            document.Calculator.Result.value=(plus)
+        }
+
+        function Min(){
+            let Min1=parseInt(document.Calculator.Min1.value)
+        let Min2=parseInt(document.Calculator.Min2.value)
+            let Min;
+            Min=Min1-Min2
+            document.Calculator.Result.value=(Min)
+        }
+        
+        function Mul(){
+            let Mul1=parseInt(document.Calculator.Mul1.value)
+        let Mul2=parseInt(document.Calculator.Mul2.value)
+            let Mul;
+            Mul=Mul1*Mul2
+            document.Calculator.Result.value=(Mul)
+        }
+        function Div(){
+            let Div1=parseInt(document.Calculator.Div1.value)
+        let Div2=parseInt(document.Calculator.Div2.value)
+            let Div;
+            Div=Div1/Div2
+            document.Calculator.Result.value=(Div)
+        }
+        function Clear_Val(){
+            document.Calculator.Plus1.value=""
+            document.Calculator.Plus2.value=""
+            document.Calculator.Min1.value=""
+            document.Calculator.Min2.value=""
+            document.Calculator.Mul1.value=""
+            document.Calculator.Mul2.value=""
+            document.Calculator.Div1.value=""
+            document.Calculator.Div2.value=""
+            document.Calculator.Result.value=""
+        }
+    </script>
+</head>
+<body>
+    <h1 align="center">Calculator JS Project</h1>
+<form name="Calculator">
+    <table border="5" width="30%" align="center">
+        <tr >
+            <td colspan="6" align="Center">RESULT</td>
+        </tr>
+        <tr>
+        <td><input type="text" name="Plus1" id="Value"></input></td>
+        <td align="center"><input type="button" value="+" onclick="Plus()" id="button"></td>
+        <td colspan="3"><input type="text" name="Plus2"  id="Value"></input></td>
+        <td><input type="button" id="Equal" name="Equal" value="="></td>
+    </tr>
+    <tr>
+        <td><input type="text" name="Min1" id="Min1"></input></td>
+        <td align="center"><input type="button" value="-" onclick="Min()" id="button"></td>
+        <td colspan="3"><input type="text" name="Min2"  id="Value"></input></td>
+        <td><input type="button" id="Equal" name="Equal" value="="></td>
+        </tr>
+        <tr>
+            <td><input type="text" name="Mul1" id="Value"></input></td>
+            <td align="center"><input type="button" value="*" onclick="Mul()" id="button"></td>
+            <td colspan="3"><input type="text" name="Mul2"  id="Value"></input></td>
+            <td><input type="button" id="Equal" name="Equal" value="="></td>
+        </tr>
+        <tr>
+            <td><input type="text" name="Div1" id="Value"></input></td>
+            <td align="center"><input type="button" value="/" onclick="Div()" id="button"></td>
+            <td colspan="3"><input type="text" name="Div2"  id="Value"></input></td>
+            <td><input type="button" id="Equal" name="Equal" value="="></td>
+        </tr>
+        <tr>
+            <td>RESULT</td>
+            <td colspan="3"><input type="text" name="Result"  id="Result"></td>
+        </tr>
+        <tr>
+            <td colspan="3" align="center"><input type="button" name="Clear" value="Clear"  id="button" onclick="Clear_Val()"></input></td>
+        </tr>
+    </tr>
+    </table>
+
+</form>
+</body>
+</html>

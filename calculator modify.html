@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: consolas;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: wheat;
+
+        }
+
+        .calculator {
+            position: relative;
+            width: 340px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 15px 20px 20px;
+            background: white;
+
+        }
+
+        .calculator .buttons {
+            position: relative;
+            display: grid;
+            background: white;
+        }
+
+        .calculator .buttons #value {
+            position: relative;
+            grid-column: span 4;
+            user-select: none;
+            overflow: none;
+            width: 100%;
+            text-align: end;
+            height: 100px;
+            line-height: 100px;
+            box-shadow: inset 5px 5px 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 2rem;
+            font-weight: 500;
+            background: white;
+        }
+
+        .calculator .buttons span {
+            position: relative;
+            padding: 10px;
+            box-shadow: 5px 5px 10px;
+            margin: 10px;
+            user-select: none;
+            cursor: pointer;
+            min-width: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: #666;
+            background: white;
+            border: 2px solid black;
+            box-shadow: 5px 5px 10px -5px -5px 10px;
+            border-radius: 10px;
+        }
+
+        .calculator .buttons span:active {
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 1), -5px -5px 10px #fff;
+            color: black;
+
+        }
+
+        .calculator .buttons span#Clear {
+            grid-column: span 2;
+            background: red;
+            color: #fff;
+            border: 2px solid black;
+        }
+
+        .calculator .buttons span#plus {
+            grid-row: span 2;
+            background: green;
+            color: #fff;
+            border: 2px solid black;
+        }
+
+        .calculator .buttons span#equal {
+            grid-row: span 2;
+            background: blue;
+            color: #fff;
+            border: 2px solid black;
+        }
+
+        .calculator .buttons span#Clear:active,
+        .calculator .buttons span#plus:active,
+        .calculator .buttons span#equal:active {
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 1), -5px -5px 10px #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <div class="buttons">
+            <h2 id="value"></h2>
+            <span id="Clear">Clear</span>
+            <span>/</span>
+            <span>*</span>
+            <span>7</span>
+            <span>8</span>
+            <span>9</span>
+            <span>-</span>
+            <span>4</span>
+            <span>5</span>
+            <span>6</span>
+            <span id="plus">+</span>
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>00</span>
+            <span>.</span>
+            <span id="equal">=</span>
+        </div>
+    </div>
+    <script>
+        let buttons = document.querySelector('.buttons');
+        let btn = document.querySelectorAll('span');
+        let value = document.getElementById('value');
+
+        for (let i = 0; i < btn.length; i++) {
+            btn[i].addEventListener("click", function () {
+
+                if (this.innerHTML == '=') {
+                    value.innerHTML = eval(value.innerHTML);
+                } else {
+                    if (this.innerHTML =="Clear") {
+                        value.innerHTML = ""
+                    } else {
+                        value.innerHTML += this.innerHTML;
+                    }
+                }
+            })
+        }
+    </script>
+</body>
+
+</html>
